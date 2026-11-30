@@ -32,8 +32,6 @@ Uma empresa de vendas quer saber onde está o dinheiro:
 ### 🛠️ Como rodar
 ```bash
 pip install pandas matplotlib jupyter
-### 🛠️ Como rodar
-pip install pandas matplotlib jupyter
 
 ### 🧰 Tecnologias
 Python | Pandas | Matplotlib | Jupyter Notebook | Google Colab
