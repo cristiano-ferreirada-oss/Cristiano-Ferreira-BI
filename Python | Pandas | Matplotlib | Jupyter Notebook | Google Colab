@@ -1,0 +1,10 @@
+
+Clica em **Commit changes** no final.
+
+### 2. Depois do README, o que falta subir de novo
+
+Como o `push -f` apagou, você vai precisar subir de novo, mas agora **sem usar token, só por Upload**:
+- Seu notebook limpo (sem a célula do token) na pasta `notebooks/`
+- Seu `analise_exploratoria.py` na pasta `python/`
+
+Quer que eu te passe o código `analise_exploratoria.py` já corrigido com os nomes certos das colunas `Regiao` e `Lucro` com maiúscula? É só colar ele no Colab que ele roda sem erro.
