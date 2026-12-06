@@ -9,6 +9,12 @@ Portfólio de Cristiano Ferreira — projetos de Business Intelligence, análise
 
 ## Estrutura
 
+Cristiano-Ferreira-BI/
+- README.md
+- notebooks/ data-quality-pipeline.ipynb
+- data/ README.md
+- docs/ regras-de-negocio.md
+
 ## Tecnologias
 
 Python, Pandas, Jupyter, Git, GitHub, Power BI
