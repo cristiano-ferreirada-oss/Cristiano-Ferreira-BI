@@ -1,40 +1,78 @@
-# 📊 Análise Exploratória de Vendas | Portfólio BI
+# Data Quality Pipeline — QA de Dados com Python
 
-> Qual produto e qual região sustentam o lucro da empresa? E onde devemos investir?
+Projeto de análise e validação da qualidade de dados utilizando Python e Pandas, com foco em integridade, rastreabilidade, reconciliação financeira e testes automatizados.
 
-Projeto de análise de dados em Python + Pandas, com foco em decisão de negócio, não só em código.
+## Objetivo
 
----
+Demonstrar a aplicação de práticas de QA em um processo de transformação de dados, validando a consistência das informações entre as camadas Bronze e Silver.
 
-### 🎯 Pergunta de Negócio
-Uma empresa de vendas quer saber onde está o dinheiro:
-1. Qual produto fatura mais?
-2. Qual região traz mais lucro?
-3. O faturamento está crescendo ou caindo ao longo dos meses?
+O projeto utiliza uma base de vendas sintética, criada para simular inconsistências e permitir a aplicação de regras de validação.
 
-### 📂 Dataset
-- `datasets/vendas_sinteticas.csv`
-- 180 vendas | Colunas: `produto`, `Regiao`, `faturamento`, `Lucro`
-- Dados sintéticos para fins de portfólio
+## Arquitetura do projeto
 
-### 📈 Principais Resultados
-- **Faturamento total:** R$ 285.338,57
-- **Lucro total:** R$ 69.904,24
-- **Margem média:** 24,5%
-- **Produto líder:** Monitor - R$ 82.317,80 - 28,9% do faturamento
-- **Região líder:** Sudeste - R$ 68.673,47 - 24,1% do faturamento
+### Camada Bronze — Dados originais
+- Recebimento e preservação dos dados originais.
+- Manutenção dos valores sem alterações.
+- Utilização como referência para auditoria e comparação.
 
-### 💡 Insight e Recomendação
-**Insight:** O Monitor sozinho responde por quase 29% do faturamento, quase o dobro do 2º colocado (Teclado - R$ 52.997,71). O Sudeste lidera, mas Centro-Oeste (R$ 61.760,56) e Norte (R$ 59.823,92) estão muito próximos.
+### Camada Silver — Dados tratados
+- Padronização dos nomes das colunas.
+- Tratamento de inconsistências identificadas.
+- Aplicação de regra simulada para registros em que o lucro é maior ou igual ao faturamento.
+- Cálculo do custo total a partir do faturamento e do lucro tratado.
 
-**Recomendação:** Priorizar estoque e campanha do Monitor no Sudeste e Centro-Oeste, e investigar por que o Nordeste fatura só R$ 41.190,50 - é a menor região, mesmo com o mesmo número de produtos.
+**Observação:** a margem simulada de 15% a 40% é uma regra demonstrativa deste projeto, não uma regra financeira universal ou recomendação para ambientes produtivos.
 
-### 🛠️ Como rodar
-```bash
-pip install pandas matplotlib jupyter
+## Testes de qualidade de dados
 
-### 🧰 Tecnologias
-Python | Pandas | Matplotlib | Jupyter Notebook | Google Colab
+Foram desenvolvidas validações automatizadas para verificar:
 
----
-Autor: Cristiano Ferreira - Santo André, SP
+- Integridade e preservação da quantidade de registros.
+- Reconciliação do faturamento entre as camadas.
+- Rastreabilidade dos ajustes realizados.
+- Consistência das regras de negócio.
+- Identificação de valores inválidos e dados ausentes.
+- Testes negativos com inserção controlada de defeitos.
+- Isolamento dos dados de teste e não regressão.
+
+## Resultados da execução
+
+- 100 registros processados.
+- 4 registros com inconsistências identificadas e ajustadas.
+- 7 testes formais de auditoria aprovados.
+- 3 cenários de testes negativos aprovados.
+- Teste de não regressão aprovado.
+
+Os resultados referem-se à execução registrada no notebook e à base sintética utilizada.
+
+## Tecnologias utilizadas
+
+- Python
+- Pandas
+- NumPy
+- Google Colab
+- Jupyter Notebook
+
+## Limitações conhecidas
+
+- A base utilizada é sintética.
+- A arquitetura implementada contempla as camadas Bronze e Silver; não foi desenvolvida uma camada Gold.
+- A rastreabilidade utiliza os índices originais dos registros, sem identificador persistente de negócio.
+- As regras de tratamento são demonstrativas e precisam ser validadas com os responsáveis pelo negócio antes de qualquer aplicação produtiva.
+
+## Competências demonstradas
+
+- Data Quality
+- QA de Dados
+- Testes funcionais e negativos
+- Validação de regras de negócio
+- Reconciliação de dados
+- Rastreabilidade e auditoria
+- Python e Pandas
+- Documentação técnica
+
+## Autor
+
+Cristiano Ferreira
+
+GitHub: [Cristiano-Ferreira-BI](https://github.com/cristiano-ferreirada-oss/Cristiano-Ferreira-BI)
